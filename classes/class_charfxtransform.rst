@@ -28,8 +28,6 @@ Tutorials
 
 - :doc:`BBCode in RichTextLabel <../tutorials/ui/bbcode_in_richtextlabel>`
 
-- `RichTextEffect test project (third-party) <https://github.com/Eoin-ONeill-Yokai/Godot-Rich-Text-Effect-Test-Project>`__
-
 .. rst-class:: classref-reftable-group
 
 Properties
@@ -47,6 +45,8 @@ Properties
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`RID<class_RID>`                 | :ref:`font<class_CharFXTransform_property_font>`                     | ``RID()``                         |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`int<class_int>`                 | :ref:`font_size<class_CharFXTransform_property_font_size>`           | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`glyph_count<class_CharFXTransform_property_glyph_count>`       | ``0``                             |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`glyph_flags<class_CharFXTransform_property_glyph_flags>`       | ``0``                             |
@@ -57,9 +57,15 @@ Properties
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`bool<class_bool>`               | :ref:`outline<class_CharFXTransform_property_outline>`               | ``false``                         |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`int<class_int>`                 | :ref:`outline_size<class_CharFXTransform_property_outline_size>`     | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`Vector2i<class_Vector2i>`       | :ref:`range<class_CharFXTransform_property_range>`                   | ``Vector2i(0, 0)``                |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`int<class_int>`                 | :ref:`relative_index<class_CharFXTransform_property_relative_index>` | ``0``                             |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`bool<class_bool>`               | :ref:`shadow<class_CharFXTransform_property_shadow>`                 | ``false``                         |
+   +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
+   | :ref:`Vector2<class_Vector2>`         | :ref:`shadow_offset<class_CharFXTransform_property_shadow_offset>`   | ``Vector2(0, 0)``                 |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
    | :ref:`Transform2D<class_Transform2D>` | :ref:`transform<class_CharFXTransform_property_transform>`           | ``Transform2D(1, 0, 0, 1, 0, 0)`` |
    +---------------------------------------+----------------------------------------------------------------------+-----------------------------------+
@@ -145,7 +151,28 @@ For example, the opening BBCode tag ``[example foo=hello bar=true baz=42 color=#
 - |void| **set_font**\ (\ value\: :ref:`RID<class_RID>`\ )
 - :ref:`RID<class_RID>` **get_font**\ (\ )
 
-Font resource used to render glyph.
+:ref:`TextServer<class_TextServer>` RID of the font used to render glyph, this value can be used with ``TextServer.font_*`` methods to retrieve font information.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_font_size:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **font_size** = ``0`` :ref:`🔗<class_CharFXTransform_property_font_size>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_font_size**\ (\ value\: :ref:`int<class_int>`\ )
+- :ref:`int<class_int>` **get_font_size**\ (\ )
+
+Glyph font size.
+
+\ **Note:** Setting this property won't affect glyph advance or position.
 
 .. rst-class:: classref-item-separator
 
@@ -162,7 +189,9 @@ Font resource used to render glyph.
 - |void| **set_glyph_count**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_glyph_count**\ (\ )
 
-Number of glyphs in the grapheme cluster. This value is set in the first glyph of a cluster. Setting this property won't affect drawing.
+Number of glyphs in the grapheme cluster. This value is set in the first glyph of a cluster.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
 
 .. rst-class:: classref-item-separator
 
@@ -179,7 +208,9 @@ Number of glyphs in the grapheme cluster. This value is set in the first glyph o
 - |void| **set_glyph_flags**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_glyph_flags**\ (\ )
 
-Glyph flags. See :ref:`GraphemeFlag<enum_TextServer_GraphemeFlag>` for more info. Setting this property won't affect drawing.
+Glyph flags. See :ref:`GraphemeFlag<enum_TextServer_GraphemeFlag>` for more info.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
 
 .. rst-class:: classref-item-separator
 
@@ -196,7 +227,7 @@ Glyph flags. See :ref:`GraphemeFlag<enum_TextServer_GraphemeFlag>` for more info
 - |void| **set_glyph_index**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_glyph_index**\ (\ )
 
-Font specific glyph index.
+Glyph index specific to the :ref:`font<class_CharFXTransform_property_font>`. If you want to replace this glyph, use :ref:`TextServer.font_get_glyph_index()<class_TextServer_method_font_get_glyph_index>` with :ref:`font<class_CharFXTransform_property_font>` to get a new glyph index for a single character.
 
 .. rst-class:: classref-item-separator
 
@@ -230,7 +261,28 @@ The position offset the character will be drawn with (in pixels).
 - |void| **set_outline**\ (\ value\: :ref:`bool<class_bool>`\ )
 - :ref:`bool<class_bool>` **is_outline**\ (\ )
 
-If ``true``, FX transform is called for outline drawing. Setting this property won't affect drawing.
+If ``true``, FX transform is called for text outline or shadow outline drawing.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_outline_size:
+
+.. rst-class:: classref-property
+
+:ref:`int<class_int>` **outline_size** = ``0`` :ref:`🔗<class_CharFXTransform_property_outline_size>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_outline_size**\ (\ value\: :ref:`int<class_int>`\ )
+- :ref:`int<class_int>` **get_outline_size**\ (\ )
+
+Glyph outline size.
+
+\ **Note:** Setting this property will have effect only if :ref:`outline<class_CharFXTransform_property_outline>` is ``true``.
 
 .. rst-class:: classref-item-separator
 
@@ -247,7 +299,9 @@ If ``true``, FX transform is called for outline drawing. Setting this property w
 - |void| **set_range**\ (\ value\: :ref:`Vector2i<class_Vector2i>`\ )
 - :ref:`Vector2i<class_Vector2i>` **get_range**\ (\ )
 
-Absolute character range in the string, corresponding to the glyph. Setting this property won't affect drawing.
+Absolute character range in the string, corresponding to the glyph.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
 
 .. rst-class:: classref-item-separator
 
@@ -264,7 +318,47 @@ Absolute character range in the string, corresponding to the glyph. Setting this
 - |void| **set_relative_index**\ (\ value\: :ref:`int<class_int>`\ )
 - :ref:`int<class_int>` **get_relative_index**\ (\ )
 
-The character offset of the glyph, relative to the current :ref:`RichTextEffect<class_RichTextEffect>` custom block. Setting this property won't affect drawing.
+The character offset of the glyph, relative to the current :ref:`RichTextEffect<class_RichTextEffect>` custom block.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_shadow:
+
+.. rst-class:: classref-property
+
+:ref:`bool<class_bool>` **shadow** = ``false`` :ref:`🔗<class_CharFXTransform_property_shadow>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_shadow**\ (\ value\: :ref:`bool<class_bool>`\ )
+- :ref:`bool<class_bool>` **is_shadow**\ (\ )
+
+If ``true``, FX transform is called for text shadow or shadow outline drawing.
+
+\ **Note:** Read-only. Setting this property won't affect drawing.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_CharFXTransform_property_shadow_offset:
+
+.. rst-class:: classref-property
+
+:ref:`Vector2<class_Vector2>` **shadow_offset** = ``Vector2(0, 0)`` :ref:`🔗<class_CharFXTransform_property_shadow_offset>`
+
+.. rst-class:: classref-property-setget
+
+- |void| **set_shadow_offset**\ (\ value\: :ref:`Vector2<class_Vector2>`\ )
+- :ref:`Vector2<class_Vector2>` **get_shadow_offset**\ (\ )
+
+Glyph shadow offset.
+
+\ **Note:** Setting this property will have effect only if :ref:`shadow<class_CharFXTransform_property_shadow>` is ``true``.
 
 .. rst-class:: classref-item-separator
 
@@ -301,6 +395,7 @@ The current transform of the current glyph. It can be overridden (for example, b
 If ``true``, the character will be drawn. If ``false``, the character will be hidden. Characters around hidden characters will reflow to take the space of hidden characters. If this is not desired, set their :ref:`color<class_CharFXTransform_property_color>` to ``Color(1, 1, 1, 0)`` instead.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
+.. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
 .. |vararg| replace:: :abbr:`vararg (This method accepts any number of arguments after the ones described here.)`
 .. |constructor| replace:: :abbr:`constructor (This method is used to construct a type.)`
