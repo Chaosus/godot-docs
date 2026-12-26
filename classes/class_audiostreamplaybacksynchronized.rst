@@ -12,11 +12,48 @@ AudioStreamPlaybackSynchronized
 
 **Inherits:** :ref:`AudioStreamPlayback<class_AudioStreamPlayback>` **<** :ref:`RefCounted<class_RefCounted>` **<** :ref:`Object<class_Object>`
 
-.. container:: contribute
+Playback class used for :ref:`AudioStreamSynchronized<class_AudioStreamSynchronized>`.
 
-	There is currently no description for this class. Please help us by :ref:`contributing one <doc_updating_the_class_reference>`!
+.. rst-class:: classref-introduction-group
+
+Description
+-----------
+
+Playback component of :ref:`AudioStreamSynchronized<class_AudioStreamSynchronized>`. Handles the playback of multiple :ref:`AudioStream<class_AudioStream>`\ s in synchrony.
+
+.. rst-class:: classref-reftable-group
+
+Methods
+-------
+
+.. table::
+   :widths: auto
+
+   +-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`AudioStreamPlayback<class_AudioStreamPlayback>` | :ref:`get_playback<class_AudioStreamPlaybackSynchronized_method_get_playback>`\ (\ stream_index\: :ref:`int<class_int>`\ ) |
+   +-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------+
+
+.. rst-class:: classref-section-separator
+
+----
+
+.. rst-class:: classref-descriptions-group
+
+Method Descriptions
+-------------------
+
+.. _class_AudioStreamPlaybackSynchronized_method_get_playback:
+
+.. rst-class:: classref-method
+
+:ref:`AudioStreamPlayback<class_AudioStreamPlayback>` **get_playback**\ (\ stream_index\: :ref:`int<class_int>`\ ) :ref:`🔗<class_AudioStreamPlaybackSynchronized_method_get_playback>`
+
+Returns the playback of a sub-stream, by index.
+
+Note that the reference can go stale, for example if :ref:`AudioStreamSynchronized.set_sync_stream()<class_AudioStreamSynchronized_method_set_sync_stream>` is called.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
+.. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
 .. |vararg| replace:: :abbr:`vararg (This method accepts any number of arguments after the ones described here.)`
 .. |constructor| replace:: :abbr:`constructor (This method is used to construct a type.)`
