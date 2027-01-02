@@ -21,6 +21,8 @@ Description
 
 **EditorResourceConversionPlugin** is invoked when the context menu is brought up for a resource in the editor inspector. Relevant conversion plugins will appear as menu options to convert the given resource to a target type.
 
+If :ref:`_replaces_source()<class_EditorResourceConversionPlugin_private_method__replaces_source>` returns ``false``, the plugin appears in the **Create New** submenu of the FileSystem dock's context menu instead. The editor then saves the converted resource as a new file and keeps the source file unchanged.
+
 Below shows an example of a basic plugin that will convert an :ref:`ImageTexture<class_ImageTexture>` to a :ref:`PortableCompressedTexture2D<class_PortableCompressedTexture2D>`.
 
 
@@ -29,13 +31,13 @@ Below shows an example of a basic plugin that will convert an :ref:`ImageTexture
  .. code-tab:: gdscript
 
     extends EditorResourceConversionPlugin
-    
+
     func _handles(resource: Resource):
         return resource is ImageTexture
-    
+
     func _converts_to():
         return "PortableCompressedTexture2D"
-    
+
     func _convert(itex: Resource):
         var ptex = PortableCompressedTexture2D.new()
         ptex.create_from_image(itex.get_image(), PortableCompressedTexture2D.COMPRESSION_MODE_LOSSLESS)
@@ -43,7 +45,7 @@ Below shows an example of a basic plugin that will convert an :ref:`ImageTexture
 
 
 
-To use an **EditorResourceConversionPlugin**, register it using the :ref:`EditorPlugin.add_resource_conversion_plugin<class_EditorPlugin_method_add_resource_conversion_plugin>` method first.
+To use an **EditorResourceConversionPlugin**, register it using the :ref:`EditorPlugin.add_resource_conversion_plugin()<class_EditorPlugin_method_add_resource_conversion_plugin>` method first.
 
 .. rst-class:: classref-reftable-group
 
@@ -59,6 +61,8 @@ Methods
    | :ref:`String<class_String>`     | :ref:`_converts_to<class_EditorResourceConversionPlugin_private_method__converts_to>`\ (\ ) |virtual| |const|                                     |
    +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`bool<class_bool>`         | :ref:`_handles<class_EditorResourceConversionPlugin_private_method__handles>`\ (\ resource\: :ref:`Resource<class_Resource>`\ ) |virtual| |const| |
+   +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`bool<class_bool>`         | :ref:`_replaces_source<class_EditorResourceConversionPlugin_private_method__replaces_source>`\ (\ ) |virtual| |const|                             |
    +---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 
 .. rst-class:: classref-section-separator
@@ -76,7 +80,7 @@ Method Descriptions
 
 :ref:`Resource<class_Resource>` **_convert**\ (\ resource\: :ref:`Resource<class_Resource>`\ ) |virtual| |const| :ref:`🔗<class_EditorResourceConversionPlugin_private_method__convert>`
 
-Takes an input :ref:`Resource<class_Resource>` and converts it to the type given in :ref:`_converts_to<class_EditorResourceConversionPlugin_private_method__converts_to>`. The returned :ref:`Resource<class_Resource>` is the result of the conversion, and the input :ref:`Resource<class_Resource>` remains unchanged.
+Takes an input :ref:`Resource<class_Resource>` and converts it to the type given in :ref:`_converts_to()<class_EditorResourceConversionPlugin_private_method__converts_to>`. The returned :ref:`Resource<class_Resource>` is the result of the conversion, and the input :ref:`Resource<class_Resource>` remains unchanged.
 
 .. rst-class:: classref-item-separator
 
@@ -102,7 +106,22 @@ Returns the class name of the target type of :ref:`Resource<class_Resource>` tha
 
 Called to determine whether a particular :ref:`Resource<class_Resource>` can be converted to the target resource type by this plugin.
 
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_EditorResourceConversionPlugin_private_method__replaces_source:
+
+.. rst-class:: classref-method
+
+:ref:`bool<class_bool>` **_replaces_source**\ (\ ) |virtual| |const| :ref:`🔗<class_EditorResourceConversionPlugin_private_method__replaces_source>`
+
+Returns ``true`` if the :ref:`Resource<class_Resource>` returned by :ref:`_convert()<class_EditorResourceConversionPlugin_private_method__convert>` should replace the source :ref:`Resource<class_Resource>`. This is the default.
+
+If ``false``, the editor keeps the source :ref:`Resource<class_Resource>` and saves the converted :ref:`Resource<class_Resource>` as a new file instead. Such conversions are only available in the **Create New** submenu of the FileSystem dock; for example, creating a :ref:`ShaderMaterial<class_ShaderMaterial>` from a :ref:`Shader<class_Shader>`.
+
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
+.. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
 .. |vararg| replace:: :abbr:`vararg (This method accepts any number of arguments after the ones described here.)`
 .. |constructor| replace:: :abbr:`constructor (This method is used to construct a type.)`
