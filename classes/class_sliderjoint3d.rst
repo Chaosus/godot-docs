@@ -84,6 +84,10 @@ Methods
    :widths: auto
 
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_force<class_SliderJoint3D_method_get_applied_force>`\ (\ ) |const|                                                            |
+   +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_torque<class_SliderJoint3D_method_get_applied_torque>`\ (\ ) |const|                                                          |
+   +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>` | :ref:`get_param<class_SliderJoint3D_method_get_param>`\ (\ param\: :ref:`Param<enum_SliderJoint3D_Param>`\ ) |const|                            |
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
    | |void|                    | :ref:`set_param<class_SliderJoint3D_method_set_param>`\ (\ param\: :ref:`Param<enum_SliderJoint3D_Param>`, value\: :ref:`float<class_float>`\ ) |
@@ -682,13 +686,41 @@ A factor applied to the movement across axes orthogonal to the slider.
 Method Descriptions
 -------------------
 
+.. _class_SliderJoint3D_method_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_force**\ (\ ) |const| :ref:`🔗<class_SliderJoint3D_method_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_SliderJoint3D_method_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_torque**\ (\ ) |const| :ref:`🔗<class_SliderJoint3D_method_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_SliderJoint3D_method_get_param:
 
 .. rst-class:: classref-method
 
 :ref:`float<class_float>` **get_param**\ (\ param\: :ref:`Param<enum_SliderJoint3D_Param>`\ ) |const| :ref:`🔗<class_SliderJoint3D_method_get_param>`
 
-Returns the value of the given parameter (see :ref:`Param<enum_SliderJoint3D_Param>` constants).
+Returns the value of the given parameter.
 
 .. rst-class:: classref-item-separator
 
@@ -700,9 +732,10 @@ Returns the value of the given parameter (see :ref:`Param<enum_SliderJoint3D_Par
 
 |void| **set_param**\ (\ param\: :ref:`Param<enum_SliderJoint3D_Param>`, value\: :ref:`float<class_float>`\ ) :ref:`🔗<class_SliderJoint3D_method_set_param>`
 
-Assigns ``value`` to the given parameter (see :ref:`Param<enum_SliderJoint3D_Param>` constants).
+Assigns ``value`` to the given parameter.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
+.. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
 .. |vararg| replace:: :abbr:`vararg (This method accepts any number of arguments after the ones described here.)`
 .. |constructor| replace:: :abbr:`constructor (This method is used to construct a type.)`
